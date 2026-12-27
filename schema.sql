@@ -1,9 +1,9 @@
 CREATE TABLE users (
     id          BIGINT PRIMARY KEY,
-    first_name  VARCHAR(100),
-    last_name   VARCHAR(100),
+    first_name  VARCHAR(100) NOT NULL,
+    last_name   VARCHAR(100) NOT NULL,
     email       VARCHAR(255),
-    state       VARCHAR(100),
+    state       VARCHAR(100),   -- used later for regional access control
     city        VARCHAR(100),
     country     VARCHAR(100),
     created_at  TIMESTAMPTZ
@@ -34,7 +34,7 @@ CREATE TABLE order_items (
     status      VARCHAR(20) NOT NULL
                 CHECK (status IN ('Processing', 'Shipped', 'Complete', 'Cancelled', 'Returned')),
     sale_price  NUMERIC(10,2) NOT NULL,
-    returned_at TIMESTAMPTZ
+    returned_at TIMESTAMPTZ            -- NULL means not returned
 );
 
 -- Indexes on foreign keys and filter columns speed up joins and region checks
