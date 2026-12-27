@@ -20,3 +20,5 @@ It must:
 ## Dataset
 
 [Looker Ecommerce BigQuery Dataset](https://www.kaggle.com/datasets/mustafakeser4/looker-ecommerce-bigquery-dataset)
+
+Cleaning decisions are documented in [docs/data-cleaning.md](docs/data-cleaning.md).
