@@ -2,8 +2,8 @@
 
 These definitions use the four-table AskData schema:
 
-- `users(id, ..., country, created_at)`
-- `products(id, ..., category, cost)`
+- `users(id, first_name, last_name, email, state, city, country, created_at)`
+- `products(id, name, category, brand, department, retail_price, cost)`
 - `orders(id, user_id, status, created_at)`
 - `order_items(id, order_id, product_id, status, sale_price, returned_at)`
 
