@@ -26,6 +26,9 @@ The loader also ignores `events.csv`, `inventory_items.csv` and `distribution_ce
 | products | name | Empty | 2 | Set to `Unknown product <id>` |
 | products | brand | Empty | 24 | Keep `NULL` |
 | order_items | returned_at | Empty | Most rows | Keep `NULL`. It means "not returned". |
+| users | country | `Brasil` is not in English | 14,507 | Renamed to `Brazil` |
+| users | country | `Deutschland` duplicates `Germany` | 2 | Renamed to `Germany` |
+| users | country | `España` duplicates `Spain` | 2 | Renamed to `Spain` |
 
 ### Why `Unknown product <id>` and not deletion
 
@@ -38,6 +41,12 @@ We don't know the brand. Guessing one would give users a wrong answer to questio
 ### Why `returned_at` stays `NULL`
 
 In this dataset, an empty `returned_at` means the item was not returned. That is the correct meaning, so it is not a missing value.
+
+### Why country names are standardised
+
+The same country appeared under different spellings, which split its totals in any query grouped by country. The mapping is `COUNTRY_FIXES` in `scripts/load_data.py`.
+
+`España` may show as garbled characters in PowerShell output. This is a console display issue; the CSV file itself is correct UTF-8.
 
 ## Checks
 

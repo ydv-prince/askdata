@@ -21,11 +21,19 @@ TABLES = [
                                     "sale_price", "returned_at"]}),
 ]
 
+COUNTRY_FIXES = {
+    "Brasil": "Brazil",
+    "Deutschland": "Germany",
+    "España": "Spain",
+}
 
 def clean_row(table, row):
     """Fix known data problems. The raw CSV files stay unchanged."""
     if table == "products" and not row["name"].strip():
         row["name"] = f"Unknown product {row['id']}"
+
+    if table == "users" and row["country"] in COUNTRY_FIXES:
+        row["country"] = COUNTRY_FIXES[row["country"]]
     return row
 
 
