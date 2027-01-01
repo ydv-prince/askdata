@@ -18,6 +18,11 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="AskData", lifespan=lifespan)
 
 
+from app.returns import router as returns_router
+
+app.include_router(returns_router)
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
